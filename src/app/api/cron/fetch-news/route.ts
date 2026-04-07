@@ -1,7 +1,7 @@
 /**
  * 크론 작업: /api/cron/fetch-news
  *
- * 실행 주기 : 10분마다  —  vercel.json schedule: "*/10 * * * *"
+ * 실행 주기 : GitHub Actions schedule (KST 09:00)
  * 인증     : CRON_SECRET 환경변수를 사용한 Bearer 토큰
  *            (Vercel이 크론 작업 실행 시 Authorization 헤더를 자동으로 설정)
  *
