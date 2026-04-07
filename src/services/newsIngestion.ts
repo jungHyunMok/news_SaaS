@@ -19,15 +19,19 @@ import type { Keyword, News, IngestionStats, NormalizedNewsItem } from '@/types'
 
 // ─── 설정 ─────────────────────────────────────────────────────────────────
 
-/** 네이버 API 페이지당 항목 수 (최대 100) */
-const ITEMS_PER_PAGE = 100
+/**
+ * 네이버 API 페이지당 항목 수 (최대 100)
+ * Vercel 환경변수: CRON_ITEMS_PER_PAGE (기본값: 100)
+ */
+const ITEMS_PER_PAGE = Math.min(100, Math.max(1, parseInt(process.env.CRON_ITEMS_PER_PAGE ?? '100', 10)))
 
 /**
  * 키워드당 한 번에 가져올 페이지 수.
  * 1페이지 × 100개 = 크론 1회 실행당 키워드별 최대 100건.
  * 네이버 API 일일 한도(25,000건)를 고려해 늘릴 때 주의하세요.
+ * Vercel 환경변수: CRON_MAX_PAGES (기본값: 1)
  */
-const MAX_PAGES = 1
+const MAX_PAGES = Math.max(1, parseInt(process.env.CRON_MAX_PAGES ?? '1', 10))
 
 // ─── 타입 ─────────────────────────────────────────────────────────────────
 

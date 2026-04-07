@@ -26,6 +26,12 @@ interface KeywordWithUser extends Keyword {
 }
 
 export async function GET(request: NextRequest) {
+  // ── 크론 활성화 여부 확인 ─────────────────────────────────────────────────
+  // Vercel 환경변수 CRON_ENABLED=false 로 설정하면 실행 없이 즉시 반환
+  if (process.env.CRON_ENABLED === 'false') {
+    return NextResponse.json({ message: 'Cron disabled via CRON_ENABLED env', skipped: true })
+  }
+
   // ── 인증 확인 ────────────────────────────────────────────────────────────
   const authHeader = request.headers.get('authorization')
   if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
