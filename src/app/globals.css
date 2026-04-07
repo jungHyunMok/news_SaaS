@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b1020;
+  --bg-soft: #0f172a;
+  --panel: rgba(15, 23, 42, 0.84);
+  --panel-border: rgba(148, 163, 184, 0.16);
+  --text: #eff6ff;
+  --text-muted: #94a3b8;
+  --text-soft: #cbd5e1;
+  --accent: #22d3ee;
+  --accent-2: #818cf8;
+  --accent-3: #2dd4bf;
+  --danger: #fb7185;
+  --warning: #fbbf24;
+  --success: #34d399;
+  --shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
+  --focus: 0 0 0 4px rgba(34, 211, 238, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(34, 211, 238, 0.15), transparent 27%),
+    radial-gradient(circle at top right, rgba(129, 140, 248, 0.16), transparent 24%),
+    linear-gradient(180deg, #090d1b 0%, #0b1020 38%, #09111f 100%);
+  background-attachment: fixed;
+}
+
+/* Grid overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.25;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.38);
+}
+
+/* Focus */
+*:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+/* 카테고리 가로 스크롤바 숨김 (모바일) */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@layer utilities {
+  .panel {
+    @apply relative border border-[rgba(148,163,184,0.16)] backdrop-blur-[14px] rounded-3xl;
+    background: linear-gradient(180deg, rgba(10, 14, 28, 0.88), rgba(15, 23, 42, 0.74));
+    box-shadow: var(--shadow);
+  }
+
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.12), transparent 70%);
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .glass-card {
+    @apply border border-[rgba(148,163,184,0.12)] rounded-[18px] backdrop-blur-sm;
+    background: rgba(7, 13, 24, 0.72);
+    transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-1px);
+    border-color: rgba(34, 211, 238, 0.24);
+    background: rgba(10, 18, 32, 0.88);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-bold rounded-[14px] px-5 h-12 text-[#051018] transition-all duration-200;
+    background: linear-gradient(135deg, #22d3ee, #67e8f9);
+    box-shadow: 0 12px 30px rgba(34, 211, 238, 0.20);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 40px rgba(34, 211, 238, 0.30);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 font-bold rounded-[14px] px-5 h-12 text-[#eff6ff] border border-[rgba(148,163,184,0.18)] transition-all duration-200;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.92));
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-1px);
+    border-color: rgba(148, 163, 184, 0.32);
+  }
+
+  .input-field {
+    @apply w-full h-11 px-4 rounded-[14px] border border-[rgba(148,163,184,0.16)] text-[#eff6ff] outline-none transition-all duration-200;
+    background: rgba(8, 13, 24, 0.82);
+  }
+
+  .input-field:focus {
+    border-color: rgba(34, 211, 238, 0.35);
+    box-shadow: var(--focus);
+  }
+}
