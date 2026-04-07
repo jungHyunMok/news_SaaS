@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-// 엣지에서 5분간 응답 캐시
-export const revalidate = 300
+export const dynamic = 'force-dynamic'
 
 export async function GET() {
   const adminClient = createAdminClient()
